@@ -4,8 +4,7 @@ Every version of a song in one go: mix, instrumental, a cappella, TV mix, vocal 
 stems, from one table of what plays in each. Your mix is put back exactly as it was.
 
 <p>
-  <img src="docs/screenshot-dark.png" alt="Stems & Versions, dark theme" width="460">
-  <img src="docs/screenshot-grey.png" alt="Stems & Versions, grey theme" width="460">
+  <img src="docs/screenshot.png" alt="Stems & Versions" width="900">
 </p>
 
 ## Features
