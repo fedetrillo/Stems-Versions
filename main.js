@@ -6,7 +6,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const L = window.SVLogic;
-  const VERSION = '1.1.0';
+  const VERSION = '1.2.0';
   const KEY = 'com.fedetrillo.stemsversions.';
   const store = {
     get: (k) => { try { return JSON.parse(localStorage.getItem(KEY + k)); } catch { return null; } },
@@ -422,14 +422,18 @@
           try {
             await applyStates(L.plan(v, rows, orig), `Stems & Versions: ${vName(v)}`);
             await sleep(400);
+            // Every version is the main bus over the exact range, as a WAV of its own name
+            // (bounceMain). LUNA's own export ignores the range and always writes the whole
+            // session as an MP3 under one name, so each version overwrote the one before.
+            const name = `${L.fileName(song, vName(v))}.wav`;
             let render, file;
-            if (opts.dest === 'folder' && opts.folder) {
-              const master = s.buses.items.find((b) => b.isMaster);
-              if (!master) throw new Error('no main bus');
-              file = Luna.joinPath(opts.folder, `${L.fileName(song, vName(v))}.wav`);
-              ({ render } = await s.bounce({ channelUids: [master.id], outputPaths: [file], range: span, realTime: opts.render === 'realtime', recordPoint: 'post_pan' }));
-            } else {
-              ({ render, file } = await s.exportMain({ name: L.fileName(song, vName(v)), range: span, realTime: opts.render === 'realtime' }));
+            const bounceTo = async (dir) => ({ render, file } = await s.bounceMain({ outputPath: Luna.joinPath(dir, name), range: span, realTime: opts.render === 'realtime' }));
+            if (opts.dest === 'folder' && opts.folder) await bounceTo(opts.folder);
+            else {
+              const pkg = s.sessionPackagePath?.value;
+              if (!pkg) throw new Error('the session has no folder yet: save it first, or choose a folder');
+              try { await bounceTo(Luna.joinPath(pkg, 'Exported Files')); }
+              catch (e) { note('exported files folder refused', { e: errText(e) }); await bounceTo(pkg); }
             }
             running.render = render;
             if (file) lastFile = file;

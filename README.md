@@ -22,8 +22,9 @@ stems, from one table of what plays in each. Your mix is put back exactly as it 
   sends nothing to them.
 - **Range:** the whole song (with 0, 2, 4 or 8 seconds of tail), the timeline selection, or
   from one marker to another.
-- **Where the files go:** the session's export folder (LUNA's own export, with the session's
-  export settings), or any folder you choose (WAV, rendered from the main bus).
+- **Where the files go:** the session's `Exported Files` folder, or any folder you choose. Each
+  version is its own WAV (32-bit float at the session's sample rate), rendered from the main bus
+  over exactly the range you chose and named after the song and the version.
 - **Offline or real time**, the progress of each version, Stop, and Open folder when it ends.
 - **Your mix is safe:** a channel muted in your mix stays muted in every version; mutes, solos and
   trims are put back afterwards, and if an export is ever interrupted, **Restore session** puts
