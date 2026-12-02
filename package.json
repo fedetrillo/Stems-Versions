@@ -1,7 +1,7 @@
 {
   "name": "stemsversions",
   "private": true,
-  "version": "1.2.0",
+  "version": "1.2.1",
   "type": "module",
   "description": "Stems & Versions, a LUNA Add On by Fede Trillo",
   "scripts": {

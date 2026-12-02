@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 — 2026-12-02
+
+- Same as 1.2.0, released again so the GitHub tag matches the code.
+
 ## 1.2.0 — 2026-12-01
 
 - **Fixed: every version is its own file, over the range you chose.** With "Session export folder", LUNA's own export ignored the range and wrote the whole session as one MP3 named after the session, so each version replaced the one before. Now each version is rendered from the main bus over exactly the chosen range (whole song, selection or markers, with its tail) as a WAV named after the song and the version, in the session's `Exported Files` folder.

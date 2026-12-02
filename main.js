@@ -6,7 +6,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const L = window.SVLogic;
-  const VERSION = '1.2.0';
+  const VERSION = '1.2.1';
   const KEY = 'com.fedetrillo.stemsversions.';
   const store = {
     get: (k) => { try { return JSON.parse(localStorage.getItem(KEY + k)); } catch { return null; } },
