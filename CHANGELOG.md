@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **LUNA Builder SDK 3.1.3:** `vendor/luna.global.js` is now the 3.1.3 build (was 3.1.2). The manifest drops the unused `engines` field.
+
 ## 1.2.1 — 2026-12-02
 
 - Same as 1.2.0, released again so the GitHub tag matches the code.
